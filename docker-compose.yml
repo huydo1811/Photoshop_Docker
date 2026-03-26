@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  photoshop:
+    build: .
+    container_name: photoshop-novnc
+    ports:
+      - "6080:6080"
+      - "5900:5900"
+    volumes:
+      # BỎ mount wineprefix - để container tự quản lý
+      # - ./wineprefix:/root/.wine  
+      - ./workspace:/workspace
+    environment:
+      - DISPLAY=:0
+    cap_add:
+      - SYS_ADMIN
+    restart: unless-stopped

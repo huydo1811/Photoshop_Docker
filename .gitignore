@@ -1,0 +1,16 @@
+# Proprietary Photoshop binaries and data
+/App/PhotoshopCS6_x64/
+/Data/PhotoshopCS6/
+PhotoshopCS6Portable.exe
+*.reg
+
+# Local runtime / build artifacts
+/wineprefix/
+/workspace/
+.DS_Store
+
+# Common ignores
+__pycache__/
+*.py[cod]
+.venv/
+venv/

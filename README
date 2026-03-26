@@ -1,0 +1,192 @@
+Photoshop-Docker/
+├── docker-compose.yml # File cấu hình Docker Compose
+├── Dockerfile # File build Docker image
+├── supervisord.conf # Config cho supervisord
+├── PhotoshopCS6Portable.ini # File cấu hình Photoshop portable
+├── PhotoshopCS6Portable.exe # Executable chính (nếu cần, nhưng CS6 portable thường dùng Photoshop.exe)
+├── App/ # Ứng dụng Photoshop (tương tự trong tài liệu gốc)
+│ ├── PhotoshopCS6_x64/ # Photoshop CS6 64-bit
+│ │ ├── Microsoft.VC80.CRT.manifest
+│ │ ├── Microsoft.VC90.CRT.manifest
+│ │ ├── Photoshop.exp
+│ │ ├── TypeLibrary.tlb
+│ │ ├── AMT/
+│ │ │ └── application.xml
+│ │ ├── Locales/
+│ │ │ └── en_US/
+│ │ │ ├── Additional Presets/
+│ │ │ └── Support Files/
+│ │ ├── Plug-ins/
+│ │ │ └── Panels/
+│ │ ├── Presets/ # Brushes, Actions, etc. (tương tự Presets trong tài liệu gốc)
+│ │ │ ├── 3DLUTs/
+│ │ │ ├── Actions/
+│ │ │ ├── Black and White/
+│ │ │ ├── Brushes/
+│ │ │ ├── Channel Mixer/
+│ │ │ ├── Color Books/
+│ │ │ ├── Color Swatches/
+│ │ │ ├── Contours/
+│ │ │ ├── Curves/
+│ │ │ ├── Custom Shapes/
+│ │ │ ├── Deco/
+│ │ │ ├── Duotones/
+│ │ │ ├── Exposure/
+│ │ │ ├── Flash 3D/
+│ │ │ ├── Gradients/
+│ │ │ ├── HDR Toning/
+│ │ │ ├── Hue and Saturation/
+│ │ │ ├── Levels/
+│ │ │ ├── Lighting Effects/
+│ │ │ ├── Lights/
+│ │ │ ├── Materials/
+│ │ │ ├── Meshes/
+│ │ │ ├── Optimized Colors/
+│ │ │ ├── Optimized Output Settings/
+│ │ │ ├── Optimized Settings/
+│ │ │ ├── Patterns/
+│ │ │ ├── Render Settings/
+│ │ │ ├── Repousse/
+│ │ │ ├── Scripts/
+│ │ │ ├── Styles/
+│ │ │ ├── Tools/
+│ │ │ ├── Video/
+│ │ │ ├── Volumes/
+│ │ │ └── Zoomify/
+│ │ └── Required/ # Tài nguyên bắt buộc
+│ │ ├── ADMUI3.fon
+│ │ ├── Default Actions.atn
+│ │ ├── Default Brushes.abr
+│ │ ├── Default Contours.shc
+│ │ ├── Default Custom Shapes.csh
+│ │ ├── Default Filter Colors.aco
+│ │ ├── Default Gradients.grd
+│ │ ├── Default Materials.p3m
+│ │ ├── Default Menus.mnu
+│ │ ├── Default Patterns.pat
+│ │ ├── Default Repousse Presets.p3e
+│ │ ├── Default Styles.asl
+│ │ ├── Default Swatches.aco
+│ │ ├── Default Tool Presets.tpl
+│ │ ├── Droplet Template
+│ │ ├── GlobalResources
+│ │ ├── HDRToning.jsx
+│ │ ├── MeasurementScaleMarker.jsx
+│ │ ├── MigrateAllPresets.jsx
+│ │ ├── PresetImportExport.jsx
+│ │ ├── Straighten.jsx
+│ │ ├── UIColors.cel
+│ │ ├── WorkspaceImportExport.jsx
+│ │ ├── DBrush/
+│ │ ├── OWL/
+│ │ ├── Plug-Ins/
+│ │ └── Smart_Auto/
+│ └── WinSxS/ # Windows Side-by-Side (thư viện runtime)
+│ ├── Manifests/
+│ │ ├── x86_Microsoft.VC90.CRT_1fc8b3b9a1e18e3b_9.0.30729.1_x-ww_6f74963e.cat
+│ │ └── x86_Microsoft.VC90.CRT_1fc8b3b9a1e18e3b_9.0.30729.1_x-ww_6f74963e.manifest
+│ ├── Policies/
+│ │ └── x86_policy.9.0.Microsoft.VC90.CRT_1fc8b3b9a1e18e3b_x-ww_b7353f75/
+│ └── x86_Microsoft.VC90.CRT_1fc8b3b9a1e18e3b_9.0.30729.1_x-ww_6f74963e/
+├── Data/ # Dữ liệu cấu hình và settings (tương tự Data/ trong tài liệu gốc)
+│ ├── PhotoshopCS6.reg # Registry settings
+│ ├── PhotoshopCS6Portable.ini
+│ └── PhotoshopCS6/
+│ ├── AppData/
+│ │ ├── Adobe PDF/
+│ │ │ └── Settings/
+│ │ ├── Adobe Photoshop CS6/
+│ │ │ └── Presets/ # Presets người dùng
+│ │ │ ├── Actions/
+│ │ │ ├── Black and White/
+│ │ │ ├── Brushes/
+│ │ │ ├── Channel Mixer/
+│ │ │ ├── Color Swatches/
+│ │ │ ├── Contours/
+│ │ │ ├── Curves/
+│ │ │ ├── Custom Shapes/
+│ │ │ ├── Duotones/
+│ │ │ ├── Exposure/
+│ │ │ ├── Gradients/
+│ │ │ ├── HDR Toning/
+│ │ │ ├── Hue and Saturation/
+│ │ │ ├── Keyboard Shortcuts/
+│ │ │ ├── Levels/
+│ │ │ ├── Lighting Effects/
+│ │ │ ├── Lights/
+│ │ │ ├── Materials/
+│ │ │ ├── Menu Customization/
+│ │ │ ├── Patterns/
+│ │ │ ├── Render Settings/
+│ │ │ ├── Repousse/
+│ │ │ ├── Selective Color/
+│ │ │ ├── Styles/
+│ │ │ ├── Tools/
+│ │ │ └── Volumes/
+│ │ ├── CameraRaw/
+│ │ │ └── LensProfiles/
+│ │ │ └── 1.0/
+│ │ └── Color/
+│ │ ├── ACEConfigCache2.lst
+│ │ ├── Proofing/
+│ │ └── Settings/
+│ ├── AppDataAll/
+│ │ └── SLStore/
+│ │ └── 6A721F2A4BF5
+│ ├── LocalAppData/
+│ │ └── Color/
+│ │ ├── ACECache11.lst
+│ │ └── Profiles/
+│ │ ├── wscRGB.icc
+│ │ └── wsRGB.icc
+│ └── Settings/ # Cài đặt workspace và preferences
+│ ├── Actions Palette.psp
+│ ├── Adobe Photoshop X64 CS6 Prefs.psp
+│ ├── Color Settings.csf
+│ ├── LaunchEndFlag.psp
+│ ├── PluginCache.psp
+│ ├── Workspace Prefs.psp
+│ ├── WorkSpaces/
+│ └── WorkSpaces (Modified)/
+│ └── Essentials
+├── Other/ # Scripts và installers
+│ ├── \_Include/
+│ │ ├── Installer.nsh
+│ │ └── Launcher.nsh
+│ └── Source/
+│ ├── \_PhotoshopCS6Portable.nsi
+│ └── \_PhotoshopCS6PortableInstaller.nsi
+├── wineprefix/ # Wine prefix cho Linux/Docker (nếu cần thủ công)
+└── workspace/ # Thư mục làm việc (shared volume, tạo thủ công nếu cần)
+
+# Build
+
+docker compose build --no-cache
+
+# Chạy
+
+docker compose up -d
+
+# Xem log
+
+docker logs -f photoshop-novnc
+#Dừng container
+docker-compose down
+#Chạy photoshop trên máy
+
+# Tạo wineprefix ở /tmp
+
+mkdir -p /tmp/.wine
+chmod 777 /tmp/.wine
+
+# Khởi tạo Wine
+
+WINEARCH=win64 WINEPREFIX=/tmp/.wine wineboot --init
+
+# Chờ 15 giây
+
+sleep 15
+
+# Chạy Photoshop
+
+DISPLAY=:0 WINEPREFIX=/tmp/.wine wine /photoshop/App/PhotoshopCS6_x64/Photoshop.exe &
